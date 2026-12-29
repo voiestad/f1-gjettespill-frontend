@@ -41,11 +41,11 @@ export function SeasonConstructors() {
     event.preventDefault();
     axios.post('/api/admin/season/competitors/constructors/move', {},
       {
-        params: {
+        params: new URLSearchParams({
           year: year,
           constructor: constructor,
           newPosition: newPosition
-        },
+        }),
         headers: {
           [headerName]: token
         }
@@ -67,11 +67,11 @@ export function SeasonConstructors() {
     }
     axios.post('/api/admin/season/competitors/constructors/add-color', {},
       {
-        params: {
+        params: new URLSearchParams({
           year: year,
           constructor: constructor,
           color: color
-        },
+        }),
         headers: {
           [headerName]: token
         }
@@ -92,10 +92,10 @@ export function SeasonConstructors() {
     }
     axios.post('/api/admin/season/competitors/constructors/delete', {},
       {
-        params: {
+        params: new URLSearchParams({
           year: year,
           constructor: constructor
-        },
+        }),
         headers: {
           [headerName]: token
         }
@@ -122,10 +122,10 @@ export function SeasonConstructors() {
     }
     axios.post('/api/admin/season/competitors/constructors/add', {},
       {
-        params: {
+        params: new URLSearchParams({
           year: year,
           constructor: newConstructor
-        },
+        }),
         headers: {
           [headerName]: token
         }
@@ -145,10 +145,10 @@ export function SeasonConstructors() {
     const name = new FormData(event.target).get('name');
     axios.post('/api/admin/season/competitors/constructors/rename', {},
       {
-        params: {
+        params: new URLSearchParams({
           constructor: constructor,
           name: name
-        },
+        }),
         headers: {
           [headerName]: token
         }
